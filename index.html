@@ -33,40 +33,113 @@
 
 <!-- Données structurées JSON-LD (Google comprend que c'est une boutique) -->
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Store",
-  "name": "Saileau",
-  "description": "Accastillage et pièces imprimées en 3D sur mesure pour la voile légère, wingfoil et catamaran.",
-  "url": "https://saileau.github.io/saileau/",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Toulon",
-    "addressRegion": "Var",
-    "postalCode": "83000",
-    "addressCountry": "FR"
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Saileau",
+    "description": "Accastillage et pièces imprimées en 3D sur mesure pour la voile légère, wingfoil et catamaran.",
+    "url": "https://saileau.github.io/saileau/",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Toulon",
+      "addressRegion": "Var",
+      "postalCode": "83000",
+      "addressCountry": "FR"
+    },
+    "email": "saileau83@gmail.com",
+    "telephone": "+33617259570",
+    "priceRange": "€",
+    "currenciesAccepted": "EUR",
+    "paymentAccepted": "Virement, Wero, PayPal, Vinted",
+    "areaServed": "France",
+    "sameAs": ["https://www.vinted.fr/member/3148043187-saileau83"]
   },
-  "email": "saileau83@gmail.com",
-  "telephone": "+33617259570",
-  "priceRange": "€",
-  "currenciesAccepted": "EUR",
-  "paymentAccepted": "Virement, Wero, PayPal, Vinted",
-  "areaServed": "France",
-  "sameAs": [
-    "https://www.vinted.fr/member/3148043187-saileau83"
-  ],
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Accastillage voile et wingfoil",
-    "itemListElement": [
-      {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Cache pour écrou ridoire type Seastmar"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Cache poulie winch Harken 57C"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Cale de rake wing foil boîtier US"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Clé de serrage vis GoPro marine"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Rondelle de transition tête fraisée wing foil"}}
-    ]
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Cache pour écrou ridoire type Seastmar",
+    "description": "Cache souple en TPU remplaçant la pièce métallique d'origine. Résistant à l'eau et aux UV. Vendu par paire.",
+    "brand": {"@type": "Brand", "name": "Saileau"},
+    "offers": {
+      "@type": "Offer",
+      "price": "12.00",
+      "priceCurrency": "EUR",
+      "availability": "https://schema.org/InStock",
+      "seller": {"@type": "Organization", "name": "Saileau"}
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Cache poulie winch Harken 57C",
+    "description": "Cache poulie en PETG pour poulies Harken 57C. Évite le coincement des bouts. Résistant eau, chocs et écrasement.",
+    "brand": {"@type": "Brand", "name": "Saileau"},
+    "offers": {
+      "@type": "Offer",
+      "price": "18.00",
+      "priceCurrency": "EUR",
+      "availability": "https://schema.org/InStock",
+      "seller": {"@type": "Organization", "name": "Saileau"}
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Cale de rake wing foil boîtier US",
+    "description": "Cale de rake en PETG pour wing foil, compatible boîtier US. Profil hydrodynamique. Angles 1° à 6° sur demande.",
+    "brand": {"@type": "Brand", "name": "Saileau"},
+    "offers": {
+      "@type": "Offer",
+      "price": "14.00",
+      "priceCurrency": "EUR",
+      "availability": "https://schema.org/InStock",
+      "seller": {"@type": "Organization", "name": "Saileau"}
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Clé de serrage vis GoPro marine",
+    "description": "Clé de serrage compacte en PETG pour vis GoPro. Résistante eau et sel. 5,1 cm, passage pour cordon.",
+    "brand": {"@type": "Brand", "name": "Saileau"},
+    "offers": {
+      "@type": "Offer",
+      "price": "4.00",
+      "priceCurrency": "EUR",
+      "availability": "https://schema.org/InStock",
+      "seller": {"@type": "Organization", "name": "Saileau"}
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Rondelle de transition tête fraisée wing foil",
+    "description": "Rondelle PETG pour vis à tête fraisée sur platines wing foil. M6/M8 standard ou allongée. Lot de 4.",
+    "brand": {"@type": "Brand", "name": "Saileau"},
+    "offers": {
+      "@type": "Offer",
+      "price": "5.00",
+      "priceCurrency": "EUR",
+      "availability": "https://schema.org/InStock",
+      "seller": {"@type": "Organization", "name": "Saileau"}
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Petite poulie 16mm inox 316",
+    "description": "Petite poulie 16mm pour bout 5mm, corps inox 316 et nylon, roulement à billes inox 316.",
+    "brand": {"@type": "Brand", "name": "Saileau"},
+    "offers": {
+      "@type": "Offer",
+      "price": "11.00",
+      "priceCurrency": "EUR",
+      "availability": "https://schema.org/InStock",
+      "seller": {"@type": "Organization", "name": "Saileau"}
+    }
   }
-}
+]
 </script>
 <style>
 :root{--navy:#07111F;--navy-2:#0E1E30;--navy-3:#152840;--navy-4:#1C3353;--teal:#3DBDCC;--gold:#C9A044;--white:#EDE9E0;--white-dim:#B0ADA5;--border:rgba(61,189,204,0.18);--border-s:rgba(255,255,255,0.08);--fh:'Cormorant Garamond',Georgia,serif;--fb:'Outfit',sans-serif;--r:10px;--rl:18px;--tr:0.3s cubic-bezier(0.4,0,0.2,1)}
