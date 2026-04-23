@@ -268,6 +268,13 @@ body.edit-mode .edit-zone-btn{display:flex}
 .cart-checkout-mail{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px;border:1px solid var(--border-s);color:var(--white-dim);border-radius:var(--r);font-size:14px;transition:all var(--tr)}.cart-checkout-mail:hover{border-color:var(--teal);color:var(--teal)}
 .cart-note{font-size:11.5px;color:var(--white-dim);text-align:center;margin-top:.6rem;opacity:.5}
 .edit-bar{display:none;position:fixed;top:64px;left:0;right:0;background:var(--gold);color:var(--navy);font-size:13px;font-weight:600;text-align:center;padding:8px;z-index:101;box-shadow:0 2px 12px rgba(0,0,0,.3)}.edit-bar.active{display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap}
+.product-edit-overlay{position:absolute;inset:0;background:rgba(7,17,31,.6);opacity:0;transition:opacity var(--tr);border-radius:inherit;display:flex;align-items:center;justify-content:center;z-index:5;pointer-events:none}
+.product-card:hover .product-edit-overlay{opacity:1;pointer-events:all}
+.peo-actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.peo-btn{width:36px;height:36px;border-radius:50%;border:none;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:var(--fb)}
+.peo-edit{background:var(--teal);color:var(--navy)}.peo-edit:hover{background:#5ACAD8;transform:scale(1.1)}
+.peo-move{background:rgba(255,255,255,.15);color:var(--white)}.peo-move:hover{background:rgba(255,255,255,.3)}
+.peo-del{background:rgba(255,107,107,.25);color:#FF6B6B}.peo-del:hover{background:rgba(255,107,107,.5)}
 .edit-bar button{padding:4px 13px;background:var(--navy);color:var(--gold);border-radius:20px;font-size:12px;font-weight:600}
 body.edit-mode .product-img{cursor:pointer}
 body.edit-mode .product-img::after{content:'📷 Modifier photos';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(7,17,31,.82);font-size:12.5px;font-weight:500;color:var(--teal);border:2px dashed var(--teal);border-radius:var(--rl) var(--rl) 0 0;letter-spacing:.04em}
@@ -430,7 +437,6 @@ body.edit-mode .product-img::after{content:'📷 Modifier photos';position:absol
     <li><a href="#produits" onclick="closeMenu()" id="navProduits">Produits</a></li>
     <li><a href="#apropos" onclick="closeMenu()" id="navApropos">À propos</a></li>
     <li><a href="#commande" onclick="closeMenu()" id="navCommander">Commander</a></li>
-    <li><a href="reglages.html" style="color:var(--teal)">⚙ Réglages</a></li>
   </ul>
   <div class="nav-right">
     <div class="lang-switcher" id="langSwitcher">
@@ -485,6 +491,30 @@ body.edit-mode .product-img::after{content:'📷 Modifier photos';position:absol
     <div class="modal-body" id="modalBody"></div>
   </div>
 </div>
+
+<!-- ===================== CARNET DE BORD ===================== -->
+<section id="carnet-bord" style="padding:0 5% 3rem;background:var(--navy)">
+  <div style="max-width:1200px;margin:0 auto">
+    <a href="reglages.html" style="display:flex;align-items:center;justify-content:space-between;gap:2rem;background:var(--navy-2);border:1px solid var(--border);border-radius:var(--rl);padding:1.75rem 2rem;text-decoration:none;color:inherit;transition:all var(--tr);group" onmouseover="this.style.borderColor='var(--teal)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 16px 40px rgba(0,0,0,.35)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform='';this.style.boxShadow=''">
+      <div style="display:flex;align-items:center;gap:1.5rem">
+        <div style="width:52px;height:52px;background:rgba(61,189,204,.12);border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <div>
+          <div style="font-family:var(--fh);font-size:22px;font-weight:400;margin-bottom:.2rem" id="carnetTitle">Carnet de bord <em style="font-style:italic;color:var(--teal)">réglages</em></div>
+          <div style="font-size:13px;color:var(--white-dim);max-width:480px" id="carnetSub">Enregistre, compare et partage tes réglages de cata après chaque sortie. Accès communauté et référence VMG Nacra 15.</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:.6rem;color:var(--teal);font-size:13px;font-weight:500;white-space:nowrap;flex-shrink:0">
+        <span id="carnetBtn">Accéder</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+    </a>
+  </div>
+</section>
+<!-- ===================== FIN CARNET DE BORD ===================== -->
+
+
 <section id="apropos">
   <div class="apropos-inner">
     <div class="apropos-text">
@@ -725,6 +755,21 @@ function renderProducts(f){
     document.querySelectorAll('.product-img').forEach(function(z){
       z.onclick=function(e){e.stopPropagation();openEditImg(parseInt(z.closest('.product-card').dataset.id))};
     });
+    // Ajouter les boutons édition sur chaque carte
+    document.querySelectorAll('.product-card').forEach(function(card,idx){
+      var pid=parseInt(card.dataset.id);
+      var overlay=document.createElement('div');
+      overlay.className='product-edit-overlay';
+      overlay.innerHTML=
+        '<div class="peo-actions">'+
+        '<button title="Modifier" onclick="event.stopPropagation();openEditProduct('+pid+')" class="peo-btn peo-edit">✏</button>'+
+        '<button title="Monter" onclick="event.stopPropagation();moveProduct('+pid+',-1)" class="peo-btn peo-move">↑</button>'+
+        '<button title="Descendre" onclick="event.stopPropagation();moveProduct('+pid+',1)" class="peo-btn peo-move">↓</button>'+
+        '<button title="Supprimer" onclick="event.stopPropagation();deleteProduct('+pid+')" class="peo-btn peo-del">🗑</button>'+
+        '</div>';
+      card.style.position='relative';
+      card.appendChild(overlay);
+    });
   }
 }
 function filterProducts(cat,btn){document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');renderProducts(cat)}
@@ -756,7 +801,7 @@ function setMI(i){var p=PRODUITS.find(function(x){return x.id===mPid});if(p)rend
 function modalSlide(d){var p=PRODUITS.find(function(x){return x.id===mPid});if(!p)return;var imgs=getImgs(p,mVI);renderGallery(p,mVI,(mII+d+imgs.length)%imgs.length)}
 function mVariant(v){mVI=parseInt(v);var p=PRODUITS.find(function(x){return x.id===mPid});if(p)renderGallery(p,mVI,0)}
 function renderMBody(p){
-  var specs=p.specs?'<div class="modal-specs"><h5>Caracteristiques</h5>'+p.specs.map(function(s){return'<div class="spec-row"><span>'+s[0]+'</span><span>'+s[1]+'</span></div>'}).join('')+'</div>':'';
+  var specs=getProd(p,'specs')?'<div class="modal-specs"><h5>Caracteristiques</h5>'+p.specs.map(function(s){return'<div class="spec-row"><span>'+s[0]+'</span><span>'+s[1]+'</span></div>'}).join('')+'</div>':'';
   var varH=p.variants?'<select class="modal-variant-sel" onchange="mVariant(this.value)">'+p.variants.map(function(v,i){return'<option value="'+i+'">'+v+'</option>'}).join('')+'</select>':'';
   var descH=(getProd(p,'desc')||p.desc).split('\n\n').map(function(t){return'<p>'+t+'</p>'}).join('');
   document.getElementById('modalBody').innerHTML=
@@ -876,12 +921,14 @@ function removeLogo(){
 }
 function setupLogoZone(){
   var zone=document.getElementById('logoDropZone');
+  if(!zone)return; // absent hors mode édition
   function handle(f){if(!f||!f.type.startsWith('image/'))return;var r=new FileReader();r.onload=function(ev){lsSet('sl',ev.target.result);applyLogo(ev.target.result);showToast('Logo mis à jour partout')};r.readAsDataURL(f)}
   zone.ondragover=function(e){e.preventDefault()};zone.ondrop=function(e){e.preventDefault();handle(e.dataTransfer.files[0])};
   zone.onclick=function(){var i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=function(e){handle(e.target.files[0])};i.click()};
 }
 function setupFavZone(){
   var zone=document.getElementById('faviconDrop');
+  if(!zone)return; // élément absent hors mode édition — pas d'erreur
   function handle(f){if(!f)return;var r=new FileReader();r.onload=function(ev){lsSet('sfav',ev.target.result);document.getElementById('faviconLink').href=ev.target.result;showToast('Favicon mis à jour')};r.readAsDataURL(f)}
   zone.ondragover=function(e){e.preventDefault()};zone.ondrop=function(e){e.preventDefault();handle(e.dataTransfer.files[0])};
   zone.onclick=function(){var i=document.createElement('input');i.type='file';i.accept='image/*,.ico';i.onchange=function(e){handle(e.target.files[0])};i.click()};
@@ -927,7 +974,12 @@ function openNpModal(){
   document.getElementById('npPrix').value='0';document.getElementById('npCat').value='impression3d';
   document.getElementById('npUnite').value='unité';document.getElementById('npDispo').value='true';
   document.getElementById('npSpecsArea').innerHTML='';document.getElementById('npImgsPreview').innerHTML='';
-  addSpecRow();document.getElementById('npModalBg').classList.add('open');
+  addSpecRow();// Réinitialiser le bouton en mode "nouveau produit"
+  document.querySelector('.np-modal h3').textContent='Nouveau produit';
+  var saveBtn=document.querySelector('.np-save');
+  saveBtn.textContent='Créer le produit';
+  saveBtn.onclick=saveNewProduct;
+  document.getElementById('npModalBg').classList.add('open');
 }
 function closeNpModal(){document.getElementById('npModalBg').classList.remove('open')}
 function addSpecRow(k,v){
@@ -1062,6 +1114,17 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal(
    TRADUCTION FR / EN
 ===================================================== */
 
+
+var PRODUITS_FR={
+  1:{nom:"Cache pour écrou ridoire — type Seastmar",court:"Remplace la pièce métallique d'origine. Souple, incassable, résistant à l'eau et aux UV. Imprimé en TPU."},
+  2:{nom:"Cache poulie winch — Harken 57C",court:"Évite que des bouts se coincent dans la poulie ou les écoutes de spi. PETG résistant eau, chocs et écrasement."},
+  3:{nom:"Petite poulie 16 mm — bout 5 mm",court:"Corps inox 316 et nylon avec roulement à billes inox 316. Idéale pour renvois et systèmes de raval mou."},
+  4:{nom:"Cale de rake wing foil — boîtier US",court:"Profil hydrodynamique optimisé, supprime la marche entre foil et planche. Angles de 1 à 6 degrés sur demande."},
+  5:{nom:"Clé de serrage vis GoPro — usage marine",court:"Compacte (5,1 cm), imprimée en PETG. Résistante au sel, passage intégré pour cordon ou mousqueton."},
+  6:{nom:"Rondelle de transition tête fraisée — Wing Foil",court:"Pour vis à tête fraisée sur toutes platines. PETG résistant eau et UV. Disponible en 4 modèles."},
+  7:{nom:"Pièce sur mesure — Impression 3D",court:"Un besoin spécifique ? Envoyez vos côtes ou une photo — devis gratuit, je vous accompagne dans votre projet."}
+};
+
 var PRODUITS_EN={
   1:{
     nom:"Shroud adjuster cap — Seastmar type",
@@ -1111,13 +1174,16 @@ function getProd(p, field){
   if(currentLang==='en' && PRODUITS_EN[p.id] && PRODUITS_EN[p.id][field]!==undefined){
     return PRODUITS_EN[p.id][field];
   }
+  if(currentLang==='fr' && typeof PRODUITS_FR !== 'undefined' && PRODUITS_FR[p.id] && PRODUITS_FR[p.id][field]!==undefined){
+    return PRODUITS_FR[p.id][field];
+  }
   return p[field];
 }
 
 var currentLang='fr';
 var TRANSLATIONS={
-  fr:{nav_produits:'Produits',nav_apropos:'À propos',nav_commander:'Commander',nav_panier:'Panier',hero_badge:'Accastillage & impression 3D · Toulon',hero_sub:'Pièces sur mesure pour la voile légère, conçues, imprimées et expédiées depuis Toulon.',hero_btn1:'Voir les produits',hero_btn2:'En savoir plus',section_catalogue:'Catalogue',section_catalogue_title:'Nos <em>produits</em>',section_catalogue_intro:'Pièces imprimées en 3D sur commande et petit accastillage pour la voile légère et le wingfoil. Cliquez sur une fiche pour voir les détails.',filter_all:'Tout voir',filter_3d:'Impression 3D',filter_acca:'Accastillage',section_apropos:'À propos',apropos_title:'Fait avec <em>passion</em>',apropos_p1:'Étudiant en <strong>BTS CPRP</strong> (Conception et Réalisation de Produits), je navigue en compétition sur <strong>Nacra 15</strong> et en <strong>wing foil</strong>, et je suis licencié au <strong>Yacht Club de Toulon</strong>.',apropos_p2:"Les pièces que je propose sont celles que j'ai conçues pour répondre à mes propres besoins sur l'eau et que je partage. Je serai très heureux de vous accompagner dans vos projets et idées. N'hésitez pas à me contacter !",apropos_p3:'Je choisis le matériau selon le besoin, du filament flexible au chargé fibre de carbone, pour trouver le parfait équilibre entre qualité, durabilité et prix. Chaque pièce est vérifiée dimensionnellement et géométriquement avant expédition.',equip_title:'Équipement',equip_printer:'Imprimante',equip_vol:"Volume d'impression",equip_mat:'Matériaux disponibles',equip_ctrl:'Contrôle qualité',equip_ctrl_val:'Dimensionnel &amp; géométrique',step1_title:'Conception CAO',step1_txt:'Chaque pièce est modélisée en 3D avec les contraintes marines : eau salée, UV, charge mécanique.',step2_title:'Impression &amp; contrôle',step2_txt:"Matériau sélectionné selon l'application. Vérification dimensionnelle et géométrique systématique.",step3_title:'Expédition',step3_txt:'Gratuite en France à partir de 25 €. Pour les envois hors métropole, me contacter directement.',location:'Yacht Club de Toulon — Var (83)',section_commander:'Commander',commander_title:'Simple et <em>rapide</em>',commander_intro:'Ajoutez vos produits au panier et envoyez votre commande. Je reviens vers vous dès que possible.',cmd_step1_title:'Ajoutez au panier',cmd_step1_txt:'Cliquez sur un produit pour voir tous les détails, choisir la variante et ajouter au panier.',cmd_step2_title:'Envoyez votre commande',cmd_step2_txt:'Via WhatsApp, email ou directement sur Vinted. Je confirme la disponibilité dès que possible.',cmd_step3_title:'Paiement sécurisé',cmd_step3_txt:'Virement, Wero ou PayPal. Un lien de paiement vous est envoyé à la confirmation.',cmd_step4_title:'Expédition',cmd_step4_txt:'Gratuite en France à partir de 25 €. Hors France métropolitaine : me contacter ou commander via Vinted.',contact_title:'Me contacter',contact_txt:"N'hésitez pas à me contacter directement pour toute question sur un produit, une commande ou un projet sur mesure.",btn_wa:'WhatsApp',btn_vinted:'Ma boutique Vinted',contact_note:'Expédition gratuite dès 25 € en France. Hors métropole : me contacter.',footer_tagline:'Accastillage sur mesure · Toulon, Var',cart_empty:'Votre panier est vide',cart_total:'Total',cart_note:'Paiement sécurisé après confirmation',cart_wa_btn:'Commander via WhatsApp',cart_mail_btn:'Commander par email',badge_3d:'Impression 3D',badge_acca:'Accastillage',badge_sold:'Épuisé',prix_devis:'Devis gratuit'},
-  en:{nav_produits:'Products',nav_apropos:'About',nav_commander:'Order',nav_panier:'Cart',hero_badge:'Sailing hardware & 3D printing · Toulon',hero_sub:'Custom parts for light sailing, designed, printed and shipped from Toulon, France.',hero_btn1:'See products',hero_btn2:'Learn more',section_catalogue:'Catalogue',section_catalogue_title:'Our <em>products</em>',section_catalogue_intro:'Custom 3D-printed parts and small sailing hardware for light sailing and wingfoil. Click a card for full details.',filter_all:'All',filter_3d:'3D Printing',filter_acca:'Hardware',section_apropos:'About',apropos_title:'Made with <em>passion</em>',apropos_p1:"I'm a student in <strong>BTS CPRP</strong> (Product Design &amp; Manufacturing). I compete on a <strong>Nacra 15</strong> catamaran and in <strong>wing foil</strong>, and I'm a member of the <strong>Yacht Club de Toulon</strong>.",apropos_p2:"The parts I offer are ones I designed to meet my own needs on the water and now share with others. I'd be happy to help with your projects and ideas — don't hesitate to reach out!",apropos_p3:'I choose the material based on the need, from flexible filament to carbon-fiber reinforced, to find the right balance between quality, durability and price. Every part is checked dimensionally and geometrically before shipping.',equip_title:'Equipment',equip_printer:'Printer',equip_vol:'Build volume',equip_mat:'Available materials',equip_ctrl:'Quality control',equip_ctrl_val:'Dimensional &amp; geometric',step1_title:'CAD Design',step1_txt:'Every part is modelled in 3D with marine constraints in mind: saltwater, UV, mechanical load.',step2_title:'Printing &amp; control',step2_txt:'Material selected for the application. Systematic dimensional and geometric verification.',step3_title:'Shipping',step3_txt:'Free in France from €25. For international orders, please contact me.',location:'Yacht Club de Toulon — Var (83), France',section_commander:'Order',commander_title:'Simple and <em>fast</em>',commander_intro:"Add products to your cart and send your order. I'll get back to you as soon as possible.",cmd_step1_title:'Add to cart',cmd_step1_txt:"Click a product to see full details, choose the variant if needed and add to cart.",cmd_step2_title:'Send your order',cmd_step2_txt:"Via WhatsApp, email or directly on Vinted. I'll confirm availability as soon as possible.",cmd_step3_title:'Secure payment',cmd_step3_txt:'Bank transfer, Wero or PayPal. A payment link is sent upon confirmation.',cmd_step4_title:'Shipping',cmd_step4_txt:'Free in France from €25. Outside metropolitan France: contact me or order via Vinted.',contact_title:'Contact me',contact_txt:'Feel free to contact me for any question about a product, an order or a custom part.',btn_wa:'WhatsApp',btn_vinted:'My Vinted shop',contact_note:'Free shipping from €25 in France. International: contact me.',footer_tagline:'Custom sailing hardware · Toulon, France',cart_empty:'Your cart is empty',cart_total:'Total',cart_note:'Secure payment after confirmation',cart_wa_btn:'Order via WhatsApp',cart_mail_btn:'Order by email',badge_3d:'3D Printing',badge_acca:'Hardware',badge_sold:'Sold out',prix_devis:'Free quote'}
+  fr:{nav_produits:'Produits',nav_apropos:'À propos',nav_commander:'Commander',nav_panier:'Panier',hero_badge:'Accastillage & impression 3D · Toulon',hero_sub:'Pièces sur mesure pour la voile légère, conçues, imprimées et expédiées depuis Toulon.',hero_btn1:'Voir les produits',hero_btn2:'En savoir plus',section_catalogue:'Catalogue',section_catalogue_title:'Nos <em>produits</em>',section_catalogue_intro:'Pièces imprimées en 3D sur commande et petit accastillage pour la voile légère et le wingfoil. Cliquez sur une fiche pour voir les détails.',filter_all:'Tout voir',filter_3d:'Impression 3D',filter_acca:'Accastillage',section_apropos:'À propos',apropos_title:'Fait avec <em>passion</em>',apropos_p1:'Étudiant en <strong>BTS CPRP</strong> (Conception et Réalisation de Produits), je navigue en compétition sur <strong>Nacra 15</strong> et en <strong>wing foil</strong>, et je suis licencié au <strong>Yacht Club de Toulon</strong>.',apropos_p2:"Les pièces que je propose sont celles que j'ai conçues pour répondre à mes propres besoins sur l'eau et que je partage. Je serai très heureux de vous accompagner dans vos projets et idées. N'hésitez pas à me contacter !",apropos_p3:'Je choisis le matériau selon le besoin, du filament flexible au chargé fibre de carbone, pour trouver le parfait équilibre entre qualité, durabilité et prix. Chaque pièce est vérifiée dimensionnellement et géométriquement avant expédition.',equip_title:'Équipement',equip_printer:'Imprimante',equip_vol:"Volume d'impression",equip_mat:'Matériaux disponibles',equip_ctrl:'Contrôle qualité',equip_ctrl_val:'Dimensionnel &amp; géométrique',step1_title:'Conception CAO',step1_txt:'Chaque pièce est modélisée en 3D avec les contraintes marines : eau salée, UV, charge mécanique.',step2_title:'Impression &amp; contrôle',step2_txt:"Matériau sélectionné selon l'application. Vérification dimensionnelle et géométrique systématique.",step3_title:'Expédition',step3_txt:'Gratuite en France à partir de 25 €. Pour les envois hors métropole, me contacter directement.',location:'Yacht Club de Toulon — Var (83)',section_commander:'Commander',commander_title:'Simple et <em>rapide</em>',commander_intro:'Ajoutez vos produits au panier et envoyez votre commande. Je reviens vers vous dès que possible.',cmd_step1_title:'Ajoutez au panier',cmd_step1_txt:'Cliquez sur un produit pour voir tous les détails, choisir la variante et ajouter au panier.',cmd_step2_title:'Envoyez votre commande',cmd_step2_txt:'Via WhatsApp, email ou directement sur Vinted. Je confirme la disponibilité dès que possible.',cmd_step3_title:'Paiement sécurisé',cmd_step3_txt:'Virement, Wero ou PayPal. Un lien de paiement vous est envoyé à la confirmation.',cmd_step4_title:'Expédition',cmd_step4_txt:'Gratuite en France à partir de 25 €. Hors France métropolitaine : me contacter ou commander via Vinted.',contact_title:'Me contacter',contact_txt:"N'hésitez pas à me contacter directement pour toute question sur un produit, une commande ou un projet sur mesure.",btn_wa:'WhatsApp',btn_vinted:'Ma boutique Vinted',contact_note:'Expédition gratuite dès 25 € en France. Hors métropole : me contacter.',footer_tagline:'Accastillage sur mesure · Toulon, Var',cart_empty:'Votre panier est vide',cart_total:'Total',cart_note:'Paiement sécurisé après confirmation',cart_wa_btn:'Commander via WhatsApp',cart_mail_btn:'Commander par email',carnet_title:'Carnet de bord <em style="font-style:italic;color:var(--teal)">réglages</em>',carnet_sub:'Enregistre, compare et partage tes réglages de cata après chaque sortie. Accès communauté et référence VMG Nacra 15.',carnet_btn:'Accéder',badge_3d:'Impression 3D',badge_acca:'Accastillage',badge_sold:'Épuisé',prix_devis:'Devis gratuit'},
+  en:{nav_produits:'Products',nav_apropos:'About',nav_commander:'Order',nav_panier:'Cart',hero_badge:'Sailing hardware & 3D printing · Toulon',hero_sub:'Custom parts for light sailing, designed, printed and shipped from Toulon, France.',hero_btn1:'See products',hero_btn2:'Learn more',section_catalogue:'Catalogue',section_catalogue_title:'Our <em>products</em>',section_catalogue_intro:'Custom 3D-printed parts and small sailing hardware for light sailing and wingfoil. Click a card for full details.',filter_all:'All',filter_3d:'3D Printing',filter_acca:'Hardware',section_apropos:'About',apropos_title:'Made with <em>passion</em>',apropos_p1:"I'm a student in <strong>BTS CPRP</strong> (Product Design &amp; Manufacturing). I compete on a <strong>Nacra 15</strong> catamaran and in <strong>wing foil</strong>, and I'm a member of the <strong>Yacht Club de Toulon</strong>.",apropos_p2:"The parts I offer are ones I designed to meet my own needs on the water and now share with others. I'd be happy to help with your projects and ideas — don't hesitate to reach out!",apropos_p3:'I choose the material based on the need, from flexible filament to carbon-fiber reinforced, to find the right balance between quality, durability and price. Every part is checked dimensionally and geometrically before shipping.',equip_title:'Equipment',equip_printer:'Printer',equip_vol:'Build volume',equip_mat:'Available materials',equip_ctrl:'Quality control',equip_ctrl_val:'Dimensional &amp; geometric',step1_title:'CAD Design',step1_txt:'Every part is modelled in 3D with marine constraints in mind: saltwater, UV, mechanical load.',step2_title:'Printing &amp; control',step2_txt:'Material selected for the application. Systematic dimensional and geometric verification.',step3_title:'Shipping',step3_txt:'Free in France from €25. For international orders, please contact me.',location:'Yacht Club de Toulon — Var (83), France',section_commander:'Order',commander_title:'Simple and <em>fast</em>',commander_intro:"Add products to your cart and send your order. I'll get back to you as soon as possible.",cmd_step1_title:'Add to cart',cmd_step1_txt:"Click a product to see full details, choose the variant if needed and add to cart.",cmd_step2_title:'Send your order',cmd_step2_txt:"Via WhatsApp, email or directly on Vinted. I'll confirm availability as soon as possible.",cmd_step3_title:'Secure payment',cmd_step3_txt:'Bank transfer, Wero or PayPal. A payment link is sent upon confirmation.',cmd_step4_title:'Shipping',cmd_step4_txt:'Free in France from €25. Outside metropolitan France: contact me or order via Vinted.',contact_title:'Contact me',contact_txt:'Feel free to contact me for any question about a product, an order or a custom part.',btn_wa:'WhatsApp',btn_vinted:'My Vinted shop',contact_note:'Free shipping from €25 in France. International: contact me.',footer_tagline:'Custom sailing hardware · Toulon, France',cart_empty:'Your cart is empty',cart_total:'Total',cart_note:'Secure payment after confirmation',cart_wa_btn:'Order via WhatsApp',cart_mail_btn:'Order by email',carnet_title:'Sailing <em style="font-style:italic;color:var(--teal)">logbook</em>',carnet_sub:'Log, compare and share your catamaran settings after each session. Community access and Nacra 15 VMG reference.',carnet_btn:'Open',badge_3d:'3D Printing',badge_acca:'Hardware',badge_sold:'Sold out',prix_devis:'Free quote'}
 };
 
 function setLang(lang){
@@ -1140,6 +1206,7 @@ function setLang(lang){
   _t('contactTitle',t.contact_title);_t('contactTxt',t.contact_txt);_t('btnWaLabel',t.btn_wa);_t('btnVintedLabel',t.btn_vinted);_t('contactNote',t.contact_note);
   _t('footerTagline',t.footer_tagline);
   _t('cartWaBtn',t.cart_wa_btn);_t('cartMailBtn',t.cart_mail_btn);_t('cartNoteEl',t.cart_note);
+  _th('carnetTitle',t.carnet_title||'');_t('carnetSub',t.carnet_sub||'');_t('carnetBtn',t.carnet_btn||'');
   // Éléments apropos supplémentaires
   _th('step2Title',t.step2_title||'');
   _t('step3Title',t.step3_title||'');
@@ -1165,6 +1232,107 @@ loadSaved();renderProducts('all');updCart();
 var _lang=lsGet('lang');if(_lang&&_lang!=='fr')setLang(_lang);
 
 // Forcer la visibilité des éléments déjà visibles dans le viewport
+
+
+/* =====================================================
+   EDITION PRODUITS : modifier, supprimer, déplacer
+===================================================== */
+
+function deleteProduct(id){
+  var p=PRODUITS.find(function(x){return x.id===id;});
+  if(!p)return;
+  if(!confirm('Supprimer "'+p.nom+'" ?'))return;
+  // Supprimer les images en localStorage
+  if(isV(p)){Object.keys(p.imgs||{}).forEach(function(vi){lsDel('si_'+id+'_'+vi);});}
+  else{lsDel('si_'+id);}
+  PRODUITS=PRODUITS.filter(function(x){return x.id!==id;});
+  // Aussi supprimer dans PRODUITS_FR et PRODUITS_EN si présent
+  if(typeof PRODUITS_FR!=='undefined')delete PRODUITS_FR[id];
+  if(typeof PRODUITS_EN!=='undefined')delete PRODUITS_EN[id];
+  renderProducts(curFilter);
+  showToast('Produit supprimé');
+}
+
+function moveProduct(id, dir){
+  var idx=PRODUITS.findIndex(function(x){return x.id===id;});
+  if(idx<0)return;
+  var newIdx=idx+dir;
+  if(newIdx<0||newIdx>=PRODUITS.length)return;
+  var tmp=PRODUITS[idx];PRODUITS[idx]=PRODUITS[newIdx];PRODUITS[newIdx]=tmp;
+  renderProducts(curFilter);
+}
+
+function openEditProduct(id){
+  var p=PRODUITS.find(function(x){return x.id===id;});
+  if(!p)return;
+  // Remplir la modale avec les données existantes
+  document.getElementById('npNom').value=p.nom||'';
+  document.getElementById('npCourt').value=p.court||'';
+  document.getElementById('npDesc').value=p.desc||'';
+  document.getElementById('npPrix').value=p.prix||0;
+  document.getElementById('npCat').value=p.cat||'impression3d';
+  document.getElementById('npUnite').value=p.unite||'unite';
+  document.getElementById('npDispo').value=p.dispo?'true':'false';
+  // Specs
+  document.getElementById('npSpecsArea').innerHTML='';
+  (p.specs||[]).forEach(function(s){addSpecRow(s[0],s[1]);});
+  // Photos existantes
+  npImgs=[];
+  document.getElementById('npImgsPreview').innerHTML='';
+  var imgs=[];
+  if(isV(p)){Object.values(p.imgs||{}).forEach(function(arr){imgs=imgs.concat(arr);});}
+  else{imgs=(p.imgs||[]).slice();}
+  imgs.forEach(function(src){
+    npImgs.push(src);
+    var thumb=document.createElement('div');
+    thumb.className='modal-thumb modal-thumb-add';
+    thumb.innerHTML='<img src="'+src+'" style="width:100%;height:100%;object-fit:cover;border-radius:4px">';
+    document.getElementById('npImgsPreview').appendChild(thumb);
+  });
+  // Changer le titre et le bouton
+  document.querySelector('.np-modal h3').textContent='Modifier le produit';
+  var saveBtn=document.querySelector('.np-save');
+  saveBtn.textContent='Enregistrer les modifications';
+  saveBtn.onclick=function(){saveEditProduct(id);};
+  document.getElementById('npModalBg').classList.add('open');
+}
+
+function saveEditProduct(id){
+  var p=PRODUITS.find(function(x){return x.id===id;});
+  if(!p)return;
+  var nom=document.getElementById('npNom').value.trim();
+  if(!nom){showToast('Nom requis');return;}
+  var court=document.getElementById('npCourt').value.trim()||nom;
+  var desc=document.getElementById('npDesc').value.trim()||court;
+  var prix=parseFloat(document.getElementById('npPrix').value)||0;
+  var cat=document.getElementById('npCat').value;
+  var unite=document.getElementById('npUnite').value;
+  var dispo=document.getElementById('npDispo').value==='true';
+  var specRows=document.querySelectorAll('#npSpecsArea .np-spec-row');
+  var specs=[];
+  specRows.forEach(function(row){var ins=row.querySelectorAll('input');if(ins[0].value.trim()&&ins[1].value.trim())specs.push([ins[0].value.trim(),ins[1].value.trim()]);});
+  // Mettre à jour
+  p.nom=nom;p.court=court;p.desc=desc;p.prix=prix;p.cat=cat;p.unite=unite;p.dispo=dispo;
+  p.specs=specs.length?specs:null;
+  // Mettre à jour les images
+  saveImgs(p,null);
+  p.imgs=npImgs.slice();
+  lsSet('si_'+id,JSON.stringify(npImgs));
+  // Réinitialiser le bouton
+  var saveBtn=document.querySelector('.np-save');
+  saveBtn.textContent='Créer le produit';
+  saveBtn.onclick=saveNewProduct;
+  document.querySelector('.np-modal h3').textContent='Nouveau produit';
+  // Mettre à jour PRODUITS_FR si présent
+  if(typeof PRODUITS_FR!=='undefined'&&PRODUITS_FR[id]){
+    PRODUITS_FR[id].nom=nom;PRODUITS_FR[id].court=court;
+  }
+  renderProducts(curFilter);
+  closeNpModal();
+  showToast('Produit "'+nom+'" modifié !');
+}
+
+function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
 
 var _l=lsGet('sl');if(_l)applyLogo(_l);
 var _f=lsGet('sfav');if(_f)document.getElementById('faviconLink').href=_f;
