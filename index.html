@@ -243,6 +243,10 @@ body.edit-mode .apropos-photo-del{display:block}
 .btn-vinted{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px;background:rgba(9,132,98,.15);border:1px solid rgba(9,132,98,.4);color:#09B66D;border-radius:var(--r);font-size:14px;font-weight:500;transition:all var(--tr)}.btn-vinted:hover{background:rgba(9,182,109,.2);transform:translateY(-1px)}
 .contact-note{font-size:12px;color:var(--white-dim);margin-top:.7rem;text-align:center;font-weight:300;opacity:.6}
 footer{background:var(--navy);border-top:1px solid var(--border-s);padding:2.25rem 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem}
+.footer-social{display:flex;align-items:center;gap:.75rem}
+.social-btn{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--border-s);border-radius:50%;color:var(--white-dim);transition:all var(--tr);flex-shrink:0}
+.social-btn:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px)}
+.social-btn svg{width:18px;height:18px}
 .footer-logo-img{height:26px;display:none;object-fit:contain}.footer-logo-text{font-family:var(--fh);font-size:20px;font-weight:600;letter-spacing:.08em}.footer-logo-text span{color:var(--teal)}
 .footer-tagline{font-size:12px;color:var(--white-dim);font-weight:300}.footer-links{display:flex;gap:1.25rem}.footer-links a{font-size:12.5px;color:var(--white-dim);transition:color var(--tr)}.footer-links a:hover{color:var(--teal)}
 .footer-copy{font-size:11px;color:var(--white-dim);opacity:.4;width:100%}
@@ -578,6 +582,24 @@ body.edit-mode .product-img::after{content:'📷 Modifier photos';position:absol
     <div class="footer-logo-text" id="footerLogoText">SAIL<span>EAU</span></div>
     <div class="footer-tagline" id="footerTagline">Accastillage sur mesure · Toulon, Var</div>
     
+  </div>
+  <div class="footer-social">
+    <!-- Instagram -->
+    <a class="social-btn" href="https://www.instagram.com/saileau_" target="_blank" rel="noopener" title="Instagram Saileau" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r=".5" fill="currentColor" stroke="none"/>
+      </svg>
+    </a>
+    <!-- Vinted -->
+    <a class="social-btn" href="https://www.vinted.fr/member/3148043187-saileau83" target="_blank" rel="noopener" title="Boutique Vinted Saileau" aria-label="Vinted">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+    </a>
   </div>
   <div class="footer-links">
     <a href="#produits">Produits</a><a href="#apropos">À propos</a><a href="#commande">Commander</a>
