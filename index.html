@@ -1229,9 +1229,12 @@ function toggleEditMode(){
     }
   }catch(e){console.error('toggleEditMode error:',e);showToast('Erreur mode édition: '+e.message);}
 }
-function confirmPwd(){
+async function confirmPwd(){
   var inp=document.getElementById('pwdInput');
-  if(inp.value===CFG.pwd){
+  var encoded=new TextEncoder().encode(inp.value);
+  var buf=await crypto.subtle.digest('SHA-256',encoded);
+  var hash=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
+  if(hash===CFG.pwd){
     document.getElementById('pwdModalBg').classList.remove('open');inp.value='';inp.classList.remove('error');
     document.body.classList.add('edit-mode');document.getElementById('editBar').classList.add('active');
     renderProducts(curFilter);setupLogoZone();setupFavZone();
