@@ -14,7 +14,7 @@
   "texte": [
    "La cale se place entre la planche et la platine du mât. Elle est compatible avec les boîtiers US.",
    "Produite en PETG, elle résiste à l'eau, au sel et à des efforts importants.",
-   "Les six angles sont au même prix. Indiquez celui que vous voulez en commandant."
+   "Les six angles sont au même prix. Indiquez celui qui vous intéresse dans votre message."
   ],
   "specs": [
    ["Matière", "PETG"],
@@ -237,17 +237,18 @@
   "ref": "SL-POU-16",
   "groupe": "accastillage",
   "origine": "import",
-  "nom": "Petite poulie inox 16 mm, pour bout de 5 mm",
+  "nom": "Petite poulie inox 16 mm à billes, pour bout de 5 mm",
   "tuile": "Petite poulie inox 16 mm",
-  "titre": "Petite poulie inox 16 mm, pour bout de 5 mm",
-  "meta": "Petite poulie de 16 mm en inox 316 et nylon, pour bout de 5 mm maximum. Pour les petits renvois et le raval mou en catamaran. 11 € l'unité.",
+  "titre": "Petite poulie inox 16 mm à billes, pour bout de 5 mm",
+  "meta": "Petite poulie à billes de 16 mm en inox 316 et nylon, pour bout de 5 mm maximum. Petits renvois et raval mou en catamaran. 11 € l'unité.",
   "prix": 11,
   "unite": "l'unité",
   "accroche": "Pour les petits renvois et les systèmes de raval mou.",
-  "texte": ["Corps en inox 316 et réa en nylon.", "À réserver aux montages légers, avec des efforts modérés."],
+  "texte": ["Corps en inox 316, réa en nylon monté sur roulement à billes.", "À réserver aux montages légers, avec des efforts modérés."],
   "specs": [
    ["Matière", "Inox 316 et nylon"],
    ["Diamètre", "16 mm"],
+   ["Roulement", "À billes"],
    ["Bout", "5 mm maximum"],
    ["Vendue", "À l'unité"]
   ],

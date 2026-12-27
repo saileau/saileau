@@ -48,7 +48,9 @@ sup{font-size:.68em;line-height:0;vertical-align:.42em}
 .nav a:hover,.nav a[aria-current]{color:var(--teal)}
 .droite{display:flex;align-items:center;gap:.8rem}
 .cde{display:flex;align-items:center;gap:9px;min-height:42px;padding:8px 18px;border:1px solid var(--bord);border-radius:40px;font-size:.9375rem;font-weight:400;transition:background-color var(--tr),color var(--tr)}
-.cde svg{width:17px;height:17px}
+.cde{white-space:nowrap}
+.cde svg{width:17px;height:17px;flex:none}
+@media(max-width:359px){.cde svg{display:none}}
 .cde:hover,.cde[aria-current]{background:rgba(61,189,204,.16);color:var(--teal)}
 .menu{display:none}
 .menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;align-content:center;justify-items:center;gap:5px;margin-right:-10px}

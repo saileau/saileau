@@ -65,9 +65,10 @@ Informations à demander pour un nouveau produit : nom, à quoi il sert, compati
 
 Un champ vide n'apparaît pas sur le site. Dès qu'il est rempli, il s'affiche partout où il faut.
 
+* `vente` : `false` tant que Saileau ne vend pas. Les boutons sont alors « Me contacter » et « Plus d'infos », et la page `contact/` explique comment poser une question (`pages/contact.html`). Passer à `true` le jour de l'ouverture des ventes : les boutons redeviennent « Commander », avec le message de commande et les étapes (`pages/commander.html`). Avant de passer à `true`, il faut le médiateur et le numéro emballages.
 * `mediateur` : nom, adresse et site du médiateur de la consommation (mentions légales et CGV). Obligatoire pour vendre à des particuliers.
 * `idu_emballages` : numéro délivré par l'éco organisme des emballages (mentions légales).
-* `youtube`, `facebook`, `linkedin`, `tiktok` : liens en bas de page et sur la page contact.
+* `youtube`, `facebook`, `linkedin`, `tiktok` : liens en bas de page et sur la page `contact/`.
 * `url` et `base` : à changer si le site passe sur un nom de domaine (`https://www.saileau.fr` et `/`).
 * `hebergeur` : à changer si on quitte GitHub.
 
