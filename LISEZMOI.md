@@ -4,6 +4,15 @@ Site vitrine en HTML pur : pas de JavaScript, pas de compte, pas de panier, pas 
 
 En ligne : https://saileau.github.io/saileau/ (GitHub Pages, branche `main`, racine).
 
+## Le style
+
+C'est le style d'origine du site, voulu par Philémon. Ne pas le changer sans qu'il le demande.
+
+* Fond bleu marine (`#07111F`, `#0E1E30`, `#152840`), bleu lagon `#3DBDCC`, laiton pour l'accastillage, texte crème `#EDE9E0`.
+* Titres en Cormorant Garamond avec un mot en italique bleu lagon (écrit `*mot*` dans les titres), texte en Outfit. Les polices sont servies par le site (`polices.py` les prépare).
+* Cartes arrondies avec la photo sur fond clair, boutons en pilule, petits titres en capitales espacées.
+* Tout est dans `assets/style.css`.
+
 ## Les deux branches
 
 * `main` : le site publié, et rien d'autre. C'est la copie exacte du dossier `public` produit par `build.py`. On n'y touche jamais à la main.
@@ -36,7 +45,7 @@ Tout est dans `data/produits.json`. L'ordre du fichier est l'ordre d'affichage.
 * `origine` : `saileau` si la pièce est conçue et produite à Toulon, `import` si elle est achetée pour être revendue. Pour un import, ajouter `fabricant` (nom, adresse postale, e-mail).
 * `nom` (titre de la fiche), `tuile` (nom court), `titre` (titre Google, 60 caractères au plus), `meta` (description Google, 155 caractères au plus).
 * `prix` (nombre), `unite` (l'unité, la paire, le lot de 4).
-* `accroche` (une phrase), `texte` (paragraphes), `specs` (caractéristiques), `choix` (ce que le client doit préciser), `securite` (consignes de montage).
+* `accroche` (une phrase), `court` (version courte pour la carte, si l'accroche dépasse trois lignes), `texte` (paragraphes), `specs` (caractéristiques), `choix` (ce que le client doit préciser), `securite` (consignes de montage).
 * `photos` : liste de `[nom de la vue, description de l'image]`.
 * `guide` : nom d'un conseil lié, ou `null`.
 * `video` : `null`, ou `{"id":"identifiant YouTube","titre":"Monter la cale"}`. L'image vient de la première photo. Le clic ouvre YouTube, rien n'est chargé avant.
@@ -46,7 +55,7 @@ Informations à demander pour un nouveau produit : nom, à quoi il sert, compati
 ## Photos
 
 * `photos/` : originaux.
-* `pieces/<slug>.webp` : la pièce détourée, posée sur le fond turquoise. Réglages par pièce dans `photos.py` (rotation, zone à garder, ombre).
+* `pieces/<slug>.webp` : la pièce détourée, posée sur le fond clair des cartes et des fiches. Réglages par pièce dans `photos.py` (rotation, zone à garder, ombre).
 * `vues/<nom>.webp` : photos de la fiche, redressées et recadrées. Réglages dans `cadrages.py`.
 * `TAILLE` dans `build.py` règle la taille apparente de chaque pièce.
 * Toujours vérifier l'orientation : plusieurs photos de téléphone étaient couchées à 90°.
