@@ -28,6 +28,22 @@ VUES={
  'rondelle-m6-allongee-platine':(R+'2-4',0,0,(0,1,.02,1),0),
  'rondelle-m8-standard':(R+'3-1',0,1,(.03,.93,.355,.89),0),
  'rondelle-m8-standard-montee':(R+'3-2',0,0,(0,1,.14,.92),0),
+ # la voile
+ 'nacra-spi-bleu':('voile-nacra-spi-bleu',0,0,(0,1,0,1),0),
+ 'nacra-spi-rouge':('voile-nacra-spi-rouge',0,0,(.06,.94,.0,.88),0),
+ 'nacra-toulon':('voile-nacra-toulon',0,0,(0,1,.05,.80),0),
+ 'wing-foil-vol':('voile-wing-foil',0,0,(.02,.98,.04,1),0),
+ 'foil-cale-montee':('voile-foil-cale',0,0,(0,1,.33,.60),0),
+ 'foil-planche':('voile-foil-planche',0,0,(0,1,.47,.84),0),
+ 'plage-saint-barth':('voile-saint-barth',0,0,(0,1,.44,.86),0),
+ # les réalisations (photos des publications Instagram, dessins retirés)
+ 'realisation-hobie-cat':('realisation-hobie-cat',0,0,(0,1,.38,.96),0),
+ 'realisation-trophees-duc-albe':('realisation-trophees-duc-albe',0,0,(0,1,.31,.90),0),
+ 'realisation-classe-a':('realisation-classe-a',0,0,(.13,.91,.486,.94),0),
+ 'realisation-classe-a-avant-apres':('realisation-classe-a-avant-apres',0,0,(.03,.97,.27,.56),0),
+ 'realisation-f18-goodall':('realisation-f18-goodall',0,0,(.05,.97,.30,.76),0),
+ 'realisation-girouette-hobie-16':('realisation-girouette-hobie-16',0,0,(0,1,.30,.86),0),
+ 'realisation-support-gopro':('realisation-support-gopro',0,0,(0,.80,.30,.71),0),
 }
 def _neutre(F):
     g=F.mean(2,keepdims=True); t=((g-70)/100).clip(0,1); k=.7*(1-t*t*(3-2*t)); return (F*(1-k)+g*k).clip(0,255).astype(np.uint8)

@@ -32,7 +32,8 @@
    ["cale-rake-avant", "Avant profilé de la cale de rake sous une platine de mât en carbone"],
    ["cale-rake-profil", "Cale de rake montée entre la planche et la platine de mât, vue de côté"],
    ["cale-rake-dessus", "Cale de rake Saileau vue de dessus, avec ses quatre passages de vis"],
-   ["cale-rake-ensemble", "Pied de mât de foil posé sur la cale de rake"]
+   ["cale-rake-ensemble", "Pied de mât de foil posé sur la cale de rake"],
+   ["foil-cale-montee", "Cale de rake montée entre la planche et la platine en carbone du mât"]
   ],
   "alt": "Cale de rake noire pour foil, vue de trois quarts",
   "guide": "angle-rake-wing-foil",

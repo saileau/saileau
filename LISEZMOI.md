@@ -59,7 +59,9 @@ Informations à demander pour un nouveau produit : nom, à quoi il sert, compati
 * `vues/<nom>.webp` : photos de la fiche, redressées et recadrées. Réglages dans `cadrages.py`.
 * `TAILLE` dans `build.py` règle la taille apparente de chaque pièce.
 * Toujours vérifier l'orientation : plusieurs photos de téléphone étaient couchées à 90°.
-* Uniquement des photos prises par Philémon, ou avec un accord écrit.
+* Photos de voile : sources `photos/voile-*.jpg`, utilisées sur l'accueil (bandeau « Sur l'eau »), les pages catamaran et wing foil, à propos et le conseil sur le rake.
+* Réalisations : sources `photos/realisation-*.jpg`, tirées des publications Instagram de Saileau, dessins et textes retirés. Liste dans `realisations()` de `build.py`.
+* Uniquement des photos prises par Philémon, ou avec un accord écrit. Une photo signée par un photographe (Pierrick Contin, Robin Christol, Théo Questel, Olivier Lhopez, FFVoile) n'est publiée qu'avec son accord écrit, et avec son nom à côté.
 
 ## Ce qui se remplit dans data/site.json
 
