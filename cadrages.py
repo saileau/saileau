@@ -1,0 +1,40 @@
+"""Photos affichées sur les fiches : (source, rotation, fond blanc ?, cadre x0,x1,y0,y1, redressement en degrés)."""
+import sys, os, cv2, numpy as np
+from photos import ouvrir, fond_blanc, redresse, ICI
+SORTIE=ICI+'/vues/'
+R='rondelle-transition-tete-fraisee-wing-foil-'
+VUES={
+ 'cale-rake-profil':('cale-rake-wing-foil-boitier-us-1',0,1,(.02,1,0,.80),0),
+ 'cale-rake-avant':('cale-rake-wing-foil-boitier-us-2',0,1,(0,1,.02,.66),0),
+ 'cale-rake-ensemble':('cale-rake-wing-foil-boitier-us-3',0,1,(.02,.98,0,.86),0),
+ 'cale-rake-dessus':('cale-rake-wing-foil-boitier-us-5',90,1,(.17,.83,.17,.88),-1.0),
+ 'cache-ridoire-paire':('cache-ecrou-ridoire-staymaster-2',0,1,(.05,.95,.36,.80),0),
+ 'cache-ridoire-lot':('cache-ecrou-ridoire-staymaster-3',90,1,(.06,.94,.30,.80),0),
+ 'cache-winch-monte':('cache-poulie-winch-harken-57c-1',0,0,(0,1,.27,.90),0),
+ 'cache-winch-detail':('cache-poulie-winch-harken-57c-3',0,0,(0,1,.25,.90),0),
+ 'cache-winch-dessus':('cache-poulie-winch-harken-57c-4',0,0,(.08,.92,.15,.73),0),
+ 'cache-winch-main':('cache-poulie-winch-harken-57c-5',0,0,(.0,.88,.27,.84),0),
+ 'cle-gopro-montee':('cle-serrage-vis-gopro-1',0,1,(.20,1,.34,.76),0),
+ 'cle-gopro-plat':('cle-serrage-vis-gopro-2',0,1,(.17,.77,.25,.83),0),
+ 'cle-gopro-face':('cle-serrage-vis-gopro-3',0,1,(.14,.76,.10,.77),0),
+ 'poulies-table':('poulie-16mm-bout-5mm-1',0,0,(.0,.92,.27,.67),0),
+ 'poulies-dessus':('poulie-16mm-bout-5mm-3',0,0,(.08,.78,.34,.66),0),
+ 'anneau-gorge-rade':('anneau-friction-gorge-10x7mm-1',0,0,(0,1,.12,1),0),
+ 'anneaux-montage':('anneau-friction-gorge-10x7mm-2',0,0,(0,1,0,.98),0),
+ 'anneaux-simples':('anneau-friction-20mm-1',0,0,(.20,.76,.44,.92),0),
+ 'rondelle-m6-standard':(R+'1-1',0,1,(.10,.92,.28,.80),0),
+ 'rondelle-m6-standard-montee':(R+'1-2',0,0,(0,1,.10,.86),0),
+ 'rondelle-m6-allongee-montee':(R+'2-2',0,0,(0,1,.12,.82),0),
+ 'rondelle-m6-allongee-platine':(R+'2-4',0,0,(0,1,.02,1),0),
+ 'rondelle-m8-standard':(R+'3-1',0,1,(.03,.93,.355,.89),0),
+ 'rondelle-m8-standard-montee':(R+'3-2',0,0,(0,1,.14,.92),0),
+}
+def _neutre(F):
+    g=F.mean(2,keepdims=True); t=((g-70)/100).clip(0,1); k=.7*(1-t*t*(3-2*t)); return (F*(1-k)+g*k).clip(0,255).astype(np.uint8)
+def vue(nom,rot,blanc,cadre,deg):
+    im=ouvrir(nom,rot); im=_neutre(fond_blanc(im)) if blanc else im
+    if deg: im=redresse(im,deg)
+    h,w=im.shape[:2]; x0,x1,y0,y1=cadre; return im[int(y0*h):int(y1*h),int(x0*w):int(x1*w)]
+if __name__=='__main__':
+    os.makedirs(SORTIE,exist_ok=True)
+    for k in (sys.argv[1:] or VUES): cv2.imwrite(SORTIE+k+'.webp',vue(*VUES[k]),[cv2.IMWRITE_WEBP_QUALITY,94])
