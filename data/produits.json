@@ -171,7 +171,9 @@
   ],
   "choix": null,
   "securite": ["Avant de partir sur l'eau, vérifiez à terre que vous vous accrochez et que vous vous décrochez normalement.", "Retirez la protection si elle glisse ou si elle est coupée."],
-  "photos": [],
+  "photos": [
+   ["trapeze", "Deux équipiers de Nacra 15 au trapèze"]
+  ],
   "alt": "Protection noire souple montée sur un crochet de ceinture de trapèze",
   "guide": null,
   "video": null
