@@ -5,7 +5,7 @@ Images : pieces/*.webp (pièces détourées, photos.py) et vues/*.webp (photos r
 import datetime, hashlib, html, json, os, re, shutil, sys
 from urllib.parse import quote
 from PIL import Image, ImageDraw, ImageFont
-ICI=os.path.dirname(os.path.abspath(__file__)); PUB=os.path.normpath(ICI+'/../public'); CACHE=ICI+'/.cache'
+ICI=os.path.dirname(os.path.abspath(__file__)); PUB=os.path.normpath(ICI+'/../public'); CACHE=os.path.normpath(ICI+'/../cache')
 S=json.load(open(ICI+'/data/site.json',encoding='utf-8')); P=json.load(open(ICI+'/data/produits.json',encoding='utf-8'))
 PAR={p['slug']:p for p in P}; B=S['base']; URL=S['url']; JOUR=datetime.date.today().isoformat()
 MOIS='janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()

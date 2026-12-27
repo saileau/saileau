@@ -15,10 +15,16 @@ En ligne : https://saileau.github.io/saileau/ (GitHub Pages, branche `main`, rac
 2. Modifier les données ou les textes (voir plus bas).
 3. Lancer `python3 build.py`. Le site complet est écrit dans `../public`. Le script s'arrête tout seul si un lien est cassé, si une image manque, ou si un texte contient un tiret long ou un mot interdit.
 4. Regarder les pages changées en 1440 px et en 390 px de large.
-5. Remplacer tout le contenu de `main` par celui de `public` (y compris `.nojekyll`), et pousser les modifications de `source`.
-6. Vérifier en ligne après une ou deux minutes.
+5. Publier : remplacer tout le contenu de `main` par celui de `public`, puis enregistrer `source`.
 
-Outils : Python 3, Pillow, fontTools. Pour retoucher les photos : opencv-python, numpy, onnxruntime.
+       git clone -b main https://github.com/saileau/saileau.git ../main
+       cd ../main && git rm -rq . && cp -a ../public/. . && git add -A && git commit -m "Ce qui change" && git push origin main
+       cd ../src && git add -A && git commit -m "Ce qui change" && git push origin source
+
+6. Vérifier en ligne après une ou deux minutes : les fichiers servis doivent être identiques à ceux de `public`.
+7. Si les conditions de vente ou la rétractation ont changé, lancer `python3 pdf_conditions.py`. Le PDF obtenu est à joindre à chaque confirmation de commande.
+
+Outils : Python 3, Pillow, fontTools. Pour retoucher les photos : opencv-python, numpy, onnxruntime et le modèle ISNet (adresse dans `photos.py`). Pour le PDF : playwright et Chrome.
 
 ## Ajouter ou modifier un produit
 

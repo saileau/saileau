@@ -1,5 +1,5 @@
 """Photos affichées sur les fiches : (source, rotation, fond blanc ?, cadre x0,x1,y0,y1, redressement en degrés)."""
-import sys, os, cv2, numpy as np
+import sys, os, cv2, numpy as np; sys.dont_write_bytecode=True
 from photos import ouvrir, fond_blanc, redresse, ICI
 SORTIE=ICI+'/vues/'
 R='rondelle-transition-tete-fraisee-wing-foil-'
